@@ -1,0 +1,88 @@
+// Version: 4.0.0
+type AuditRecord__177678606 =
+  {
+    canister_id : Principal;
+    company_name : Text;
+    compliance_profile : ComplianceProfile__418878965;
+    created_at : Int;
+    owner_principal : Principal
+  };
+type AuditRecord__950241544 =
+  {
+    canister_id : Principal;
+    company_name : Text;
+    compliance_profile : ComplianceProfile__652414375;
+    created_at : Int;
+    owner_principal : Principal
+  };
+type ComplianceProfile__418878965 =
+  {#ABA_Legal; #HIPAA_Medical; #High_Security_Standard};
+type ComplianceProfile__652414375 =
+  {#ABA_Legal; #HIPAA_Medical; #High_Security_Standard};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__1055556513 =
+  {
+    var admin_principal : ?Principal;
+    audit_log : List__560604548<AuditRecord__950241544>;
+    workspaces : Map__222667396<Principal, WorkspaceRecord__854097102>
+  };
+type NewActor__312161862 = {};
+type NewActor__840617975 = {};
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldActor__156197862 = {};
+type OldActor__33744056 = {};
+type OldActor__541293704 = {};
+type WorkspaceRecord__162616323 =
+  {
+    canister_id : Principal;
+    company_name : Text;
+    compliance_profile : ComplianceProfile__418878965;
+    created_at : Int;
+    owner_principal : Principal
+  };
+type WorkspaceRecord__854097102 =
+  {
+    canister_id : Principal;
+    company_name : Text;
+    compliance_profile : ComplianceProfile__652414375;
+    created_at : Int;
+    owner_principal : Principal
+  };
+{
+  "20260608_000000_Init" : OldActor__541293704 -> NewActor__1055556513;
+  "20260608_000001_ClientWorkspace" :
+    OldActor__156197862 -> NewActor__312161862;
+  "20260609_addChannelSessions" : OldActor__33744056 -> NewActor__840617975
+}
+actor  {
+  stable var admin_principal : ?Principal;
+  stable var audit_log :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?AuditRecord__177678606]];
+      var elementIndex : Nat__1040412405
+    };
+  stable var workspaces :
+    {
+      var root : Node__1000929467<Principal, WorkspaceRecord__162616323>;
+      var size : Nat__1040412405
+    }
+};

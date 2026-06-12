@@ -1,0 +1,80 @@
+type WorkspaceRecord = 
+ record {
+   canister_id: principal;
+   company_name: text;
+   compliance_profile: ComplianceProfile;
+   created_at: int;
+   owner_principal: principal;
+ };
+type WorkspaceCost = 
+ record {
+   canister_id: principal;
+   company_name: text;
+   compliance_profile: ComplianceProfile;
+   created_at: int;
+   cycles: opt nat;
+   memory_size: opt nat;
+   owner_principal: principal;
+ };
+type Role = 
+ variant {
+   Guest;
+   Org_Admin;
+   Standard_User;
+ };
+type OrgUser = 
+ record {
+   compliance_profile: text;
+   created_at: int;
+   department: text;
+   email: text;
+   full_name: text;
+   invited_by: principal;
+   is_active: bool;
+   "principal": principal;
+   role: Role;
+   title: text;
+ };
+type ComplianceProfile = 
+ variant {
+   ABA_Legal;
+   HIPAA_Medical;
+   High_Security_Standard;
+ };
+type AuditRecord = 
+ record {
+   canister_id: principal;
+   company_name: text;
+   compliance_profile: ComplianceProfile;
+   created_at: int;
+   owner_principal: principal;
+ };
+service : {
+  deploy_client_workspace: (company_name: text, compliance_profile:
+   ComplianceProfile, owner_principal: principal) ->
+   (variant {
+      err: text;
+      ok: WorkspaceRecord;
+    });
+  get_audit_log: () -> (vec AuditRecord) query;
+  get_business_users: (owner: principal) ->
+   (variant {
+      err: text;
+      ok: vec OrgUser;
+    });
+  get_workspace: (owner: principal) -> (opt WorkspaceRecord) query;
+  get_workspace_costs: () -> (vec WorkspaceCost);
+  is_platform_admin: () -> (bool) query;
+  list_workspaces: () -> (vec WorkspaceRecord) query;
+  register_factory_with_workspace: (owner: principal) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  set_admin: (new_admin: principal) -> ();
+  set_business_user_role: (owner: principal, target_principal: principal,
+   new_role: Role) -> (variant {
+                         err: text;
+                         ok;
+                       });
+}

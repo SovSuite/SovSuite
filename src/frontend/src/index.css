@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: Poppins;
+    --font-body: Inter;
+    --font-mono: monospace;
+    --radius: 0.375rem;
+
+    --background: 0.99 0.002 0;
+    --foreground: 0.08 0.02 250;
+    --card: 0.975 0.003 250;
+    --card-foreground: 0.08 0.02 250;
+    --popover: 0.95 0.003 250;
+    --popover-foreground: 0.08 0.02 250;
+
+    --primary: 0.52 0.22 200;
+    --primary-foreground: 0.99 0.002 0;
+
+    --secondary: 0.42 0.05 250;
+    --secondary-foreground: 0.99 0.002 0;
+    --muted: 0.92 0.01 250;
+    --muted-foreground: 0.42 0.05 250;
+
+    --accent: 0.65 0.19 200;
+    --accent-foreground: 0.99 0.002 0;
+
+    --destructive: 0.7 0.22 40;
+    --destructive-foreground: 0.99 0.002 0;
+
+    --border: 0.92 0.01 250;
+    --input: 0.92 0.01 250;
+    --ring: 0.52 0.22 200;
+
+    --chart-1: 0.52 0.22 200;
+    --chart-2: 0.65 0.19 200;
+    --chart-3: 0.7 0.22 40;
+    --chart-4: 0.55 0.19 15;
+    --chart-5: 0.5 0.2 280;
+
+    --sidebar: 0.99 0.002 0;
+    --sidebar-foreground: 0.08 0.02 250;
+    --sidebar-primary: 0.52 0.22 200;
+    --sidebar-primary-foreground: 0.99 0.002 0;
+    --sidebar-accent: 0.92 0.01 250;
+    --sidebar-accent-foreground: 0.08 0.02 250;
+    --sidebar-border: 0.92 0.01 250;
+    --sidebar-ring: 0.52 0.22 200;
+  }
+
+  .dark {
+    --background: 0.99 0.002 0;
+    --foreground: 0.08 0.02 250;
+    --card: 0.975 0.003 250;
+    --card-foreground: 0.08 0.02 250;
+    --popover: 0.95 0.003 250;
+    --popover-foreground: 0.08 0.02 250;
+
+    --primary: 0.52 0.22 200;
+    --primary-foreground: 0.99 0.002 0;
+
+    --secondary: 0.42 0.05 250;
+    --secondary-foreground: 0.99 0.002 0;
+    --muted: 0.92 0.01 250;
+    --muted-foreground: 0.42 0.05 250;
+
+    --accent: 0.65 0.19 200;
+    --accent-foreground: 0.99 0.002 0;
+
+    --destructive: 0.7 0.22 40;
+    --destructive-foreground: 0.99 0.002 0;
+
+    --border: 0.92 0.01 250;
+    --input: 0.92 0.01 250;
+    --ring: 0.52 0.22 200;
+
+    --chart-1: 0.52 0.22 200;
+    --chart-2: 0.65 0.19 200;
+    --chart-3: 0.7 0.22 40;
+    --chart-4: 0.55 0.19 15;
+    --chart-5: 0.5 0.2 280;
+
+    --sidebar: 0.99 0.002 0;
+    --sidebar-foreground: 0.08 0.02 250;
+    --sidebar-primary: 0.52 0.22 200;
+    --sidebar-primary-foreground: 0.99 0.002 0;
+    --sidebar-accent: 0.92 0.01 250;
+    --sidebar-accent-foreground: 0.08 0.02 250;
+    --sidebar-border: 0.92 0.01 250;
+    --sidebar-ring: 0.52 0.22 200;
+
+    --font-display: Poppins;
+    --font-body: Inter;
+    --font-mono: monospace;
+    --radius: 0.375rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.shadow-card {
+  box-shadow: 0 2px 8px 0 oklch(0 0 0 / 0.12);
+}
+
+.shadow-elevated {
+  box-shadow: 0 8px 16px 0 oklch(0 0 0 / 0.18);
+}
+
+.text-label-sm {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.blob-bg {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(59, 130, 246, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+.tile-accent-blue {
+  border-top: 4px solid #2563eb;
+}
+
+.tile-accent-cyan {
+  border-top: 4px solid #06b6d4;
+}
+
+.tile-accent-coral {
+  border-top: 4px solid #f97316;
+}
+
+.btn-primary-hover {
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+}

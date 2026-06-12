@@ -1,0 +1,23 @@
+{
+  "overview": "SovereignSuite is a decentralized, compliance-ready B2B workspace platform with tenant isolation, passwordless login, allow-list access control, team messaging, and admin management.",
+  "features": [
+    "Allow-list access control — only approved principals can sign in",
+    "Org Admins manage the allow-list with metadata (who added, when)",
+    "Platform admin can manage any workspace's allow-list",
+    "Non-approved users see a clear 'Access restricted' message",
+    "Encrypted team messaging (SovChat)",
+    "Compliance profiles (HIPAA, ABA, High Security)",
+    "Role management (Org_Admin, Standard_User, Guest)",
+    "Platform admin Businesses dashboard"
+  ],
+  "category": "b2b-saas",
+  "tags": [
+    "icp",
+    "compliance",
+    "multi-tenant",
+    "access-control",
+    "messaging",
+    "enterprise"
+  ],
+  "last_updated": "2026-06-12T00:04:57.158Z"
+}
