@@ -1,4 +1,4 @@
-import { g as getDefaultExportFromCjs, c as commonjsGlobal } from "./index-D0FbsTls.js";
+import { g as getDefaultExportFromCjs, c as commonjsGlobal } from "./index-Cjkx3YXY.js";
 function _mergeNamespaces(n, m) {
   for (var i = 0; i < m.length; i++) {
     const e = m[i];
